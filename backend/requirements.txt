@@ -1,0 +1,19 @@
+# CPU-only PyTorch wheels (much smaller than the default CUDA build).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1
+torchvision==0.20.1
+
+# Pinned: the saved model artifacts depend on these versions.
+xgboost==3.2.0
+scikit-learn==1.9.1
+joblib==1.6.0
+grad-cam==1.5.7
+opencv-python-headless==5.1.0.95
+
+# Web server. Left unpinned so they resolve alongside the Gradio
+# package that Hugging Face pre-installs in the Space.
+fastapi
+uvicorn
+python-multipart
+numpy
+pillow

@@ -1,0 +1,23 @@
+{
+  "model_type": "ResNet-18 features + XGBoost (hybrid)",
+  "cnn_backbone": "ResNet-18 (ImageNet init, fine-tuned)",
+  "embedding_dim": 512,
+  "classes": [
+    "open",
+    "short",
+    "mousebite",
+    "spur",
+    "spurious_copper",
+    "pin_hole"
+  ],
+  "patch_size": 128,
+  "patch_pad": 8,
+  "dataset": "DeepPCB, official split (trainval 999 boards / test 499 boards)",
+  "train_patches": 6186,
+  "val_patches": 687,
+  "test_patches": 3140,
+  "cnn_test_accuracy": 0.9924,
+  "cnn_test_macro_f1": 0.9928,
+  "hybrid_test_accuracy": 0.9924,
+  "hybrid_test_macro_f1": 0.9926
+}

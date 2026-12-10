@@ -1,0 +1,1332 @@
+[
+  {
+    "id": "img01",
+    "board": "00041200",
+    "test": "img01_test.jpg",
+    "template": "img01_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          77,
+          315,
+          110,
+          373
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          188,
+          254,
+          227,
+          281
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          362,
+          303,
+          397,
+          334
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          393,
+          375,
+          435,
+          403
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          229,
+          306,
+          259,
+          345
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img02",
+    "board": "12000001",
+    "test": "img02_test.jpg",
+    "template": "img02_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          80,
+          284,
+          114,
+          317
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          291,
+          273,
+          336,
+          304
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          218,
+          185,
+          257,
+          215
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          248,
+          143,
+          274,
+          170
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          29,
+          218,
+          62,
+          251
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          210,
+          66,
+          236,
+          99
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          391,
+          71,
+          419,
+          99
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          574,
+          402,
+          607,
+          440
+        ]
+      },
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          466,
+          324,
+          495,
+          366
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img03",
+    "board": "12100000",
+    "test": "img03_test.jpg",
+    "template": "img03_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          204,
+          420,
+          255,
+          445
+        ]
+      },
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          463,
+          503,
+          495,
+          528
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          420,
+          334,
+          453,
+          363
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          224,
+          367,
+          265,
+          398
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          143,
+          209,
+          187,
+          252
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          371,
+          519,
+          398,
+          550
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          75,
+          408,
+          115,
+          437
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img04",
+    "board": "12300060",
+    "test": "img04_test.jpg",
+    "template": "img04_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          203,
+          232,
+          254,
+          266
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          243,
+          301,
+          275,
+          328
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          312,
+          409,
+          342,
+          436
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          434,
+          544,
+          462,
+          568
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          555,
+          323,
+          595,
+          352
+        ]
+      },
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          46,
+          386,
+          114,
+          432
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img05",
+    "board": "13000198",
+    "test": "img05_test.jpg",
+    "template": "img05_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          94,
+          287,
+          181,
+          352
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          140,
+          379,
+          176,
+          406
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          319,
+          232,
+          357,
+          264
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          55,
+          380,
+          94,
+          421
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img06",
+    "board": "20085291",
+    "test": "img06_test.jpg",
+    "template": "img06_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          263,
+          63,
+          299,
+          90
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          201,
+          266,
+          251,
+          294
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          296,
+          350,
+          322,
+          376
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          419,
+          333,
+          448,
+          361
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          341,
+          236,
+          370,
+          267
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          260,
+          165,
+          291,
+          192
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          139,
+          327,
+          166,
+          356
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          324,
+          367,
+          350,
+          410
+        ]
+      },
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          403,
+          53,
+          437,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img07",
+    "board": "44000011",
+    "test": "img07_test.jpg",
+    "template": "img07_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          497,
+          515,
+          521,
+          555
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          576,
+          477,
+          614,
+          538
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          542,
+          385,
+          569,
+          421
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          344,
+          573,
+          396,
+          602
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          457,
+          27,
+          487,
+          59
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          430,
+          136,
+          458,
+          163
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          533,
+          88,
+          559,
+          111
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          369,
+          0,
+          394,
+          24
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img08",
+    "board": "50600050",
+    "test": "img08_test.jpg",
+    "template": "img08_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          380,
+          380,
+          427,
+          409
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          221,
+          343,
+          266,
+          384
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          172,
+          314,
+          204,
+          345
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          211,
+          178,
+          240,
+          215
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          181,
+          239,
+          228,
+          270
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img09",
+    "board": "77000100",
+    "test": "img09_test.jpg",
+    "template": "img09_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          236,
+          107,
+          277,
+          137
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          98,
+          159,
+          150,
+          192
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          362,
+          194,
+          390,
+          225
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          340,
+          49,
+          376,
+          81
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img10",
+    "board": "90100000",
+    "test": "img10_test.jpg",
+    "template": "img10_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          472,
+          469,
+          550,
+          559
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          229,
+          327,
+          270,
+          358
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          349,
+          329,
+          378,
+          367
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          178,
+          148,
+          214,
+          184
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          306,
+          577,
+          353,
+          624
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          66,
+          1,
+          100,
+          33
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img11",
+    "board": "92000111",
+    "test": "img11_test.jpg",
+    "template": "img11_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          213,
+          251,
+          292,
+          297
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          262,
+          177,
+          307,
+          216
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          358,
+          274,
+          395,
+          309
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img12",
+    "board": "00041207",
+    "test": "img12_test.jpg",
+    "template": "img12_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          129,
+          309,
+          166,
+          349
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          53,
+          299,
+          79,
+          339
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          464,
+          323,
+          498,
+          353
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          411,
+          257,
+          443,
+          291
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img13",
+    "board": "12000119",
+    "test": "img13_test.jpg",
+    "template": "img13_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          53,
+          216,
+          93,
+          244
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          316,
+          216,
+          357,
+          246
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          160,
+          193,
+          197,
+          218
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          306,
+          127,
+          342,
+          162
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          216,
+          451,
+          253,
+          480
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          423,
+          297,
+          458,
+          332
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img14",
+    "board": "12100007",
+    "test": "img14_test.jpg",
+    "template": "img14_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          187,
+          443,
+          240,
+          476
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          309,
+          443,
+          342,
+          476
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          184,
+          230,
+          222,
+          257
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          384,
+          212,
+          414,
+          249
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          292,
+          322,
+          321,
+          353
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          215,
+          357,
+          248,
+          391
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img15",
+    "board": "12300067",
+    "test": "img15_test.jpg",
+    "template": "img15_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          199,
+          232,
+          232,
+          261
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          325,
+          437,
+          363,
+          466
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          468,
+          403,
+          504,
+          430
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          137,
+          329,
+          175,
+          354
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img16",
+    "board": "13000205",
+    "test": "img16_test.jpg",
+    "template": "img16_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          117,
+          470,
+          172,
+          505
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          61,
+          314,
+          93,
+          340
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          18,
+          535,
+          44,
+          574
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          173,
+          274,
+          208,
+          312
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          22,
+          256,
+          54,
+          288
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          19,
+          81,
+          59,
+          121
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          260,
+          371,
+          323,
+          424
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          68,
+          224,
+          98,
+          254
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img17",
+    "board": "20085298",
+    "test": "img17_test.jpg",
+    "template": "img17_template.jpg",
+    "groundTruth": [
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          122,
+          176,
+          155,
+          204
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          70,
+          70,
+          95,
+          105
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          442,
+          171,
+          470,
+          196
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          334,
+          159,
+          364,
+          185
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          429,
+          9,
+          455,
+          34
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          137,
+          43,
+          175,
+          67
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img18",
+    "board": "44000018",
+    "test": "img18_test.jpg",
+    "template": "img18_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          183,
+          303,
+          207,
+          353
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          322,
+          417,
+          360,
+          440
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          281,
+          433,
+          312,
+          467
+        ]
+      },
+      {
+        "class": "spur",
+        "label": "Spur",
+        "bbox": [
+          510,
+          321,
+          540,
+          355
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          467,
+          347,
+          492,
+          372
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          573,
+          416,
+          606,
+          451
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          54,
+          326,
+          84,
+          352
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img19",
+    "board": "50600057",
+    "test": "img19_test.jpg",
+    "template": "img19_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          277,
+          390,
+          316,
+          445
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          380,
+          468,
+          417,
+          515
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          274,
+          579,
+          304,
+          623
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          96,
+          286,
+          140,
+          329
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          212,
+          178,
+          256,
+          211
+        ]
+      },
+      {
+        "class": "pin_hole",
+        "label": "Pin Hole",
+        "bbox": [
+          283,
+          142,
+          312,
+          170
+        ]
+      }
+    ]
+  },
+  {
+    "id": "img20",
+    "board": "77000100",
+    "test": "img20_test.jpg",
+    "template": "img20_template.jpg",
+    "groundTruth": [
+      {
+        "class": "open",
+        "label": "Open Circuit",
+        "bbox": [
+          236,
+          107,
+          277,
+          137
+        ]
+      },
+      {
+        "class": "short",
+        "label": "Short Circuit",
+        "bbox": [
+          98,
+          159,
+          150,
+          192
+        ]
+      },
+      {
+        "class": "mousebite",
+        "label": "Mouse Bite",
+        "bbox": [
+          362,
+          194,
+          390,
+          225
+        ]
+      },
+      {
+        "class": "spurious_copper",
+        "label": "Spurious Copper",
+        "bbox": [
+          340,
+          49,
+          376,
+          81
+        ]
+      }
+    ]
+  }
+]
