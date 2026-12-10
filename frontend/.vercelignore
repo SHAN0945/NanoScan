@@ -1,0 +1,7 @@
+.env*
+!.env.example
+.next
+node_modules
+*.pem
+*service-account*.json
+nanoscan-*.json
