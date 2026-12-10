@@ -1,0 +1,19 @@
+# Python
+backend/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Intermediate training output (final artifacts live in backend/models/)
+backend/models/v2/
+
+# Secrets
+.env
+.env.*
+*.pem
+*service-account*.json
+nanoscan-*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
