@@ -1,17 +1,22 @@
 # NanoScan: PCB Defect Detection
 
 NanoScan finds and classifies manufacturing defects on printed circuit boards.
-You upload an image of a board together with a defect-free reference image of the same design.
+You upload an image of a board, optionally with a defect-free reference image of the same design.
 NanoScan marks every defect, names its type, and shows a Grad-CAM heatmap of what the model looked at.
 Gemini then suggests how to repair it.
 
 ```
 Browser ──► Next.js on Vercel ───────────────► Inference API on Hugging Face Spaces (FastAPI)
-            (UI, auth, API proxy)               1. align board to reference (phase correlation)
-                 │                              2. tolerance-band comparison → defect regions
-              MongoDB Atlas (users)             3. ResNet-18 embedding → XGBoost class
-              Gemini (repair advice)            4. Grad-CAM explanation
+            (UI, auth, API proxy)               1. find candidate defect regions (see below)
+                 │                              2. ResNet-18 embedding → XGBoost class
+              MongoDB Atlas (users)             3. Grad-CAM explanation
+              Gemini (repair advice)
 ```
+
+Defect regions are found in one of two ways:
+
+- **With a reference image:** the board is aligned to the reference (phase correlation), and a tolerance-band comparison marks the pixels that differ.
+- **Without a reference:** a defect-free version of the board is estimated from the board itself with morphological opening and closing, which removes thin extra copper and fills thin missing copper. The changed regions are candidates. A verifier (XGBoost on the ResNet-18 embedding) then rejects candidates that are normal geometry, such as track corners.
 
 ## Results
 
@@ -27,6 +32,17 @@ Evaluated on the DeepPCB official **test split**: 499 boards and 3,140 annotated
 
 The CNN head alone also reaches 99.2%, so XGBoost does not improve accuracy on this dataset.
 Inference takes about 0.5 s per board on CPU.
+
+**Without a reference image**, measured end to end on the same 500 test boards:
+
+| Metric | With reference | Without reference |
+|---|---|---|
+| Annotated defects found | 95.0% | 87.9% |
+| Precision: reported regions that are real defects | 87.8% | 83.8% |
+| Defects both found **and** correctly classified | 93.1% | 77.4% |
+
+(These two columns use a slightly looser match rule than the table above: a prediction matches an annotation if either box contains the other's centre.)
+Results on images unlike DeepPCB's binarized scans, such as colour photos, are not measured; the API attaches a warning to such results.
 
 Defect classes: open, short, mousebite, spur, spurious copper, pin-hole.
 
@@ -89,7 +105,10 @@ Download [DeepPCB](https://github.com/tangsanli5201/DeepPCB), then:
 cd backend
 python -m training.train --data /path/to/DeepPCB/PCBData --out models
 python -m training.make_samples --data /path/to/DeepPCB/PCBData
+python -m training.train_verifier --data /path/to/DeepPCB/PCBData   # reference-free mode
 ```
+
+The verifier is trained on candidate regions from trainval boards, labelled by matching them to the annotations. Its threshold is chosen on held-out trainval boards; test boards are used only for the reported numbers.
 
 Training crops each annotated defect from the **defective** board image (`*_test.jpg`).
 It fine-tunes an ImageNet ResNet-18 with flip and rotation augmentation, then fits XGBoost on the 512-dimensional embeddings.

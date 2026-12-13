@@ -20,7 +20,7 @@ from huggingface_hub import HfApi
 
 ROOT = Path(__file__).resolve().parents[1]
 BACKEND = ROOT / "backend"
-MODEL_FILES = ["resnet18_pcb.pth", "xgboost_classifier.joblib", "model_metadata.json"]
+MODEL_FILES = ["resnet18_pcb.pth", "xgboost_classifier.joblib", "defect_verifier.joblib", "model_metadata.json"]
 
 
 def stage(dst: Path) -> None:

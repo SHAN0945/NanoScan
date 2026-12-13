@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DEFECT_CLASSES, defectColor } from "@/lib/defects";
 import type { Defect, PredictResponse } from "@/lib/types";
 
 type Props = {
@@ -9,120 +10,140 @@ type Props = {
   onSelect?: (defect: Defect) => void;
 };
 
-/** Board-level detection view: annotated board, defect list, and zoom + Grad-CAM for the selected defect. */
+const MODE_LABEL: Record<PredictResponse["mode"], string> = {
+  template: "Compared with reference",
+  selfref: "Single image (no reference)",
+  patch: "Single defect close-up",
+};
+
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+
+/** Detection results: summary, annotated board, defect list, close-up, Grad-CAM and class scores. */
 export default function ResultView({ result, inputUrl, onSelect }: Props) {
   const [selected, setSelected] = useState(0);
+  const [view, setView] = useState<"detections" | "original">("detections");
 
-  useEffect(() => setSelected(0), [result]);
+  useEffect(() => { setSelected(0); setView("detections"); }, [result]);
 
-  const defect = result.defects[selected];
+  const defect: Defect | undefined = result.defects[selected];
   useEffect(() => {
     if (defect && onSelect) onSelect(defect);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defect]);
 
+  const ms = Math.round(result.timingMs.localize + result.timingMs.classify);
+  const boardUrl = view === "original" && inputUrl ? inputUrl : result.bboxUrl;
+
   return (
     <div>
-      <div style={s.summaryRow}>
-        <Stat label="Defects found" value={String(result.defectCount)} color="#67e8f9" />
-        <Stat label="Selected defect" value={defect ? defect.label : "None"} color="#86efac"
-              sub={defect ? `ID ${defect.defectId}` : "Board looks clean"} />
-        <Stat label="Confidence" value={defect ? `${Math.round(defect.confidence * 100)}%` : "-"} color="#fde047"
-              sub={`${Math.round(result.timingMs.localize + result.timingMs.classify)} ms inference`} />
+      <div className="stats">
+        <Stat label="Defects found" value={String(result.defectCount)}
+              sub={result.defectCount ? undefined : "Board looks clean"} />
+        <Stat label="Selected" value={defect ? defect.label : "None"} sub={defect?.defectId}
+              color={defect ? defectColor(defect.class) : undefined} />
+        <Stat label="Confidence" value={defect ? pct(defect.confidence) : "–"}
+              sub={defect && !defect.cnnAgrees ? "CNN and XGBoost disagree" : undefined} />
+        <Stat label="Method" value={`${ms} ms`} sub={MODE_LABEL[result.mode]} />
       </div>
 
-      <div style={s.grid}>
-        {inputUrl && (
-          <Panel title="Input" tag="Original">
+      {result.notice && <div className="alert alert-warn" style={{ marginTop: 12 }}>{result.notice}</div>}
+
+      <div className="result-main">
+        <div className="card card-pad">
+          <div className="card-head">
+            <h3 className="card-title">Board</h3>
+            {inputUrl && (
+              <div className="tabs" role="tablist" aria-label="Board view">
+                <button className="tab" role="tab" aria-selected={view === "detections"} onClick={() => setView("detections")}>Detections</button>
+                <button className="tab" role="tab" aria-selected={view === "original"} onClick={() => setView("original")}>Original</button>
+              </div>
+            )}
+          </div>
+          <div className="viewer">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={inputUrl} alt="Input board" style={s.img} />
-          </Panel>
-        )}
-        <Panel title="Detections" tag={result.mode === "template" ? "Template comparison" : "Patch mode"}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={result.bboxUrl} alt="Detected defects" style={s.img} />
-        </Panel>
-        <Panel title="Zoomed" tag="Close-up">
-          {defect ? <img src={defect.zoomUrl} alt="Zoomed defect" style={s.img} /> : <Empty />}
-        </Panel>
-        <Panel title="Grad-CAM" tag="Explainability">
-          {defect ? <img src={defect.gradcamUrl} alt="Grad-CAM heatmap" style={s.img} /> : <Empty />}
-        </Panel>
-      </div>
-
-      {result.defects.length > 0 && (
-        <div style={s.tableWrap}>
-          <table style={s.table}>
-            <thead>
-              <tr>
-                <th style={s.th}>#</th><th style={s.th}>Defect</th><th style={s.th}>ID</th>
-                <th style={s.th}>Confidence</th><th style={s.th}>Location (x1,y1,x2,y2)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.defects.map((d, i) => (
-                <tr key={d.defectId} onClick={() => setSelected(i)}
-                    style={{ ...s.tr, background: i === selected ? "rgba(34,211,238,0.12)" : "transparent" }}>
-                  <td style={s.td}>{d.index}</td>
-                  <td style={s.td}>{d.label}</td>
-                  <td style={s.td}>{d.defectId}</td>
-                  <td style={s.td}>{Math.round(d.confidence * 100)}%</td>
-                  <td style={{ ...s.td, fontFamily: "monospace" }}>{d.bbox.join(", ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div style={s.hint}>Click a row to inspect that defect. Model: {result.model.type} (v{result.model.version})</div>
+            <img src={boardUrl} alt={view === "original" ? "Uploaded board" : "Board with detected defects outlined"} />
+          </div>
+          <div className="legend" style={{ marginTop: 12 }}>
+            {DEFECT_CLASSES.map((c) => (
+              <span key={c.key}><i className="dot" style={{ background: c.color }} />{c.label}</span>
+            ))}
+          </div>
         </div>
-      )}
-    </div>
-  );
-}
 
-function Stat({ label, value, color, sub }: { label: string; value: string; color: string; sub?: string }) {
-  return (
-    <div style={s.card}>
-      <div style={s.cardLabel}>{label}</div>
-      <div style={{ ...s.cardValue, color }}>{value}</div>
-      {sub && <div style={s.cardSmall}>{sub}</div>}
-    </div>
-  );
-}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
+          <div className="card card-pad">
+            <div className="card-head">
+              <h3 className="card-title">Defects ({result.defects.length})</h3>
+              {result.defects.length > 1 && <span className="faint" style={{ fontSize: 12 }}>Select one to inspect</span>}
+            </div>
+            {result.defects.length === 0 ? (
+              <p className="muted" style={{ fontSize: 14 }}>No defects were detected on this board.</p>
+            ) : (
+              <ul className="defect-list">
+                {result.defects.map((d, i) => (
+                  <li key={d.defectId}>
+                    <button className="defect-item" aria-pressed={i === selected} onClick={() => setSelected(i)}>
+                      <i className="dot" style={{ background: defectColor(d.class) }} />
+                      <span>
+                        {d.label} <span className="id">{d.defectId}</span>
+                      </span>
+                      <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5 }} className="muted">
+                        <span className="conf-bar"><div style={{ width: pct(d.confidence) }} /></span>
+                        {pct(d.confidence)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
-function Panel({ title, tag, children }: { title: string; tag: string; children: React.ReactNode }) {
-  return (
-    <div style={s.card}>
-      <div style={s.panelHead}>
-        <h3 style={s.panelTitle}>{title}</h3>
-        <span style={s.tag}>{tag}</span>
+          {defect && (
+            <div className="card card-pad">
+              <div className="card-head">
+                <h3 className="card-title">{defect.label}</h3>
+                <span className="badge mono">{defect.bbox.join(", ")}</span>
+              </div>
+              <div className="closeups">
+                <figure className="closeup">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={defect.zoomUrl} alt={`Close-up of ${defect.label}`} />
+                  <figcaption>Close-up</figcaption>
+                </figure>
+                <figure className="closeup">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={defect.gradcamUrl} alt="Grad-CAM heatmap" />
+                  <figcaption>Grad-CAM: where the model looked</figcaption>
+                </figure>
+              </div>
+              <div className="probs">
+                {DEFECT_CLASSES.map((c) => {
+                  const p = defect.probabilities[c.key] ?? 0;
+                  return (
+                    <div key={c.key} className="prob-row">
+                      <span>{c.label}</span>
+                      <span className="prob-track"><div style={{ width: pct(p), background: c.color }} /></span>
+                      <span style={{ textAlign: "right" }}>{pct(p)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
-      <div style={s.imgWrap}>{children}</div>
+
+      <p className="faint" style={{ fontSize: 12, marginTop: 10 }}>Model: {result.model.type} · v{result.model.version}</p>
     </div>
   );
 }
 
-const Empty = () => <div style={s.empty}>No defect selected</div>;
-
-const s: Record<string, React.CSSProperties> = {
-  summaryRow: { display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 },
-  grid: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12, marginTop: 14 },
-  card: {
-    border: "1px solid rgba(148,163,184,0.18)", padding: 14, borderRadius: 16,
-    background: "linear-gradient(180deg, rgba(11,18,32,0.9), rgba(6,10,18,0.75))",
-  },
-  cardLabel: { fontSize: 12, color: "#94a3b8", fontWeight: 700 },
-  cardValue: { fontSize: 18, fontWeight: 900, marginTop: 8 },
-  cardSmall: { fontSize: 12, color: "#9ca3af", marginTop: 8 },
-  panelHead: { display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 },
-  panelTitle: { fontSize: 13, fontWeight: 900, margin: 0, color: "#e2e8f0" },
-  tag: { fontSize: 11, padding: "5px 10px", borderRadius: 999, border: "1px solid rgba(148,163,184,0.18)", color: "#cbd5e1" },
-  imgWrap: { aspectRatio: "1 / 1", borderRadius: 12, overflow: "hidden", background: "#000", border: "1px solid rgba(148,163,184,0.18)" },
-  img: { width: "100%", height: "100%", objectFit: "contain", display: "block", imageRendering: "pixelated" },
-  empty: { height: "100%", display: "grid", placeItems: "center", color: "#94a3b8", fontSize: 13 },
-  tableWrap: { marginTop: 14, border: "1px solid rgba(148,163,184,0.18)", borderRadius: 16, padding: 14, background: "rgba(11,18,32,0.7)" },
-  table: { width: "100%", borderCollapse: "collapse", fontSize: 13 },
-  th: { textAlign: "left", color: "#94a3b8", fontWeight: 700, padding: "6px 8px", borderBottom: "1px solid rgba(148,163,184,0.18)" },
-  tr: { cursor: "pointer" },
-  td: { padding: "8px", borderBottom: "1px solid rgba(148,163,184,0.08)", color: "#e5e7eb" },
-  hint: { marginTop: 8, fontSize: 12, color: "#94a3b8" },
-};
+function Stat({ label, value, sub, color }: { label: string; value: string; sub?: string; color?: string }) {
+  return (
+    <div className="card stat">
+      <div className="stat-label">{label}</div>
+      <div className="stat-value" style={color ? { color } : undefined}>{value}</div>
+      {sub && <div className="stat-sub">{sub}</div>}
+    </div>
+  );
+}

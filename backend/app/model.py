@@ -35,6 +35,12 @@ class _Net(nn.Module):
         return self.fc(self.backbone(x))
 
 
+def box_features(embeddings: np.ndarray, raw_boxes) -> np.ndarray:
+    """Verifier input: patch embedding plus the log size of the raw difference box."""
+    size = np.array([[np.log1p(b[2] - b[0]), np.log1p(b[3] - b[1])] for b in raw_boxes], np.float32)
+    return np.hstack([embeddings.astype(np.float32), size.reshape(len(raw_boxes), 2)])
+
+
 @dataclass
 class Prediction:
     bbox: tuple[int, int, int, int]
@@ -54,8 +60,24 @@ class DefectClassifier:
         self.net.eval()
         self.xgb = joblib.load(MODEL_DIR / "xgboost_classifier.joblib")
         self.metadata = json.loads((MODEL_DIR / "model_metadata.json").read_text())
+        # Optional: filters candidates for reference-free inspection (training/train_verifier.py).
+        verifier = MODEL_DIR / "defect_verifier.joblib"
+        self.verifier = joblib.load(verifier) if verifier.exists() else None
+        self.verifier_threshold = float(self.metadata.get("verifier", {}).get("threshold", 0.5))
         self.cam = GradCAM(model=self.net, target_layers=[self.net.backbone.layer4[-1]])
         log.info("models loaded from %s", MODEL_DIR)
+
+    def verify(self, image: Image.Image, raw_boxes: list[tuple[int, int, int, int]],
+               boxes: list[tuple[int, int, int, int]]) -> list[float]:
+        """Probability that each candidate is a real defect (reference-free mode)."""
+        if not boxes:
+            return []
+        if self.verifier is None:
+            raise RuntimeError("defect_verifier.joblib is missing; run training/train_verifier.py")
+        batch = torch.stack([to_tensor(crop_patch(image, b, PATCH_PAD), PATCH_SIZE) for b in boxes])
+        with torch.no_grad():
+            feats = self.net.backbone(batch).numpy()
+        return [float(p) for p in self.verifier.predict_proba(box_features(feats, raw_boxes))[:, 1]]
 
     def classify(self, image: Image.Image, boxes: list[tuple[int, int, int, int]],
                  with_gradcam: bool = True) -> list[Prediction]:

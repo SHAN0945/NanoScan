@@ -3,6 +3,7 @@
 import io
 import json
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
@@ -66,10 +67,33 @@ def test_identical_images_have_no_defects(client):
     assert r.json()["status"] == "no_defects"
 
 
-def test_full_board_without_template_is_rejected(client):
-    img = (SAMPLES_DIR / MANIFEST[0]["test"]).read_bytes()
-    r = client.post("/predict", files={"file": ("a.jpg", img, "image/jpeg")})
-    assert r.status_code == 422
+def test_full_board_without_template_runs_reference_free(client):
+    s = MANIFEST[0]
+    r = client.post("/predict", files={"file": ("a.jpg", (SAMPLES_DIR / s["test"]).read_bytes(), "image/jpeg")})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["mode"] == "selfref"
+    assert body["notice"] is None  # a DeepPCB scan is in-domain
+    centre = lambda b: ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+    found = sum(any(g["bbox"][0] <= centre(d["bbox"])[0] <= g["bbox"][2] and
+                    g["bbox"][1] <= centre(d["bbox"])[1] <= g["bbox"][3] for d in body["defects"])
+                for g in s["groundTruth"])
+    assert found >= len(s["groundTruth"]) - 1
+
+
+def test_defect_free_board_without_template_is_mostly_clean(client):
+    tmpl = (SAMPLES_DIR / MANIFEST[0]["template"]).read_bytes()
+    r = client.post("/predict", files={"file": ("a.jpg", tmpl, "image/jpeg")})
+    assert r.status_code == 200
+    assert r.json()["defectCount"] <= 2
+
+
+def test_photo_like_image_gets_a_notice(client):
+    rng = np.random.default_rng(0)
+    img = Image.fromarray(rng.integers(60, 200, (400, 400, 3), dtype=np.uint8))
+    r = client.post("/predict", files={"file": ("p.png", _png(img), "image/png")})
+    assert r.status_code == 200
+    assert r.json()["notice"]
 
 
 def test_small_patch_without_template_is_classified(client):

@@ -19,5 +19,16 @@
   "cnn_test_accuracy": 0.9924,
   "cnn_test_macro_f1": 0.9928,
   "hybrid_test_accuracy": 0.9924,
-  "hybrid_test_macro_f1": 0.9926
+  "hybrid_test_macro_f1": 0.9926,
+  "verifier": {
+    "type": "XGBoost on ResNet-18 embedding + box size (real defect vs. normal copper)",
+    "threshold": 0.5,
+    "train_boards": 1000,
+    "test_localization_without_reference": {
+      "recall": 0.8834,
+      "precision": 0.7957,
+      "f1": 0.8373,
+      "boxes_per_board": 7.05
+    }
+  }
 }

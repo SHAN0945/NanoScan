@@ -79,6 +79,45 @@ def expand_box(box, min_side: int, width: int, height: int) -> tuple[int, int, i
             int(min(width, cx + w / 2)), int(min(height, cy + h / 2)))
 
 
+SELF_KERNEL = 9        # structuring element for the self-reference; tuned on trainval boards
+SELF_MIN_AREA = 150    # ignore smaller difference blobs (pixels, after dilation)
+
+
+def find_candidates_selfref(test_rgb: np.ndarray) -> list[tuple[int, int, int, int]]:
+    """Candidate defect boxes without a reference image, largest first.
+
+    A defect-free version of the board is estimated from the board itself:
+    morphological opening removes thin extra copper (spurs, specks, shorts) and
+    closing fills thin missing copper (pin holes, mouse bites, opens), while
+    tracks and gaps wider than the kernel survive. Pixels that change are
+    candidates. This is tuned for high recall; track corners and pad edges also
+    change, so the candidates must be filtered by a verifier (see model.py).
+    """
+    gray = cv2.cvtColor(test_rgb, cv2.COLOR_RGB2GRAY)
+    bw = _binarize(gray)
+    se = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (SELF_KERNEL, SELF_KERNEL))
+    open_close = cv2.morphologyEx(cv2.morphologyEx(bw, cv2.MORPH_OPEN, se), cv2.MORPH_CLOSE, se)
+    close_open = cv2.morphologyEx(cv2.morphologyEx(bw, cv2.MORPH_CLOSE, se), cv2.MORPH_OPEN, se)
+    diff = cv2.bitwise_or(cv2.bitwise_xor(bw, open_close), cv2.bitwise_xor(bw, close_open))
+    diff = cv2.dilate(diff, np.ones((3, 3), np.uint8), iterations=3)
+
+    n, _, stats, _ = cv2.connectedComponentsWithStats(diff, connectivity=8)
+    boxes = [(int(x), int(y), int(x + w), int(y + h))
+             for x, y, w, h, area in stats[1:] if area >= SELF_MIN_AREA]
+    boxes.sort(key=lambda b: (b[2] - b[0]) * (b[3] - b[1]), reverse=True)
+    return boxes
+
+
+def suppress_overlaps(boxes):
+    """Drop boxes whose centre lies inside an earlier (higher-ranked) box."""
+    kept: list = []
+    for b in boxes:
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        if not any(k[0] <= cx <= k[2] and k[1] <= cy <= k[3] for k in kept):
+            kept.append(b)
+    return kept
+
+
 def find_defects(test_rgb: np.ndarray, template_rgb: np.ndarray) -> list[tuple[int, int, int, int]]:
     """Return defect boxes (x1, y1, x2, y2) in test-image coordinates, largest first."""
     test = cv2.cvtColor(test_rgb, cv2.COLOR_RGB2GRAY)

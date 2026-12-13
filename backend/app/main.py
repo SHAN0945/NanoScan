@@ -19,13 +19,16 @@ from PIL import Image, UnidentifiedImageError
 from . import visualize as viz
 from .config import (ALLOWED_ORIGINS, CLASS_CODES, CLASS_LABELS, CLASS_NAMES, MAX_DEFECTS,
                      MAX_UPLOAD_BYTES, SAMPLES_DIR)
-from .localize import expand_box, find_defects
+from .localize import expand_box, find_candidates_selfref, find_defects, suppress_overlaps
 from .model import DefectClassifier
 
 VERSION = "2.0.0"
 MAX_PIXELS = 4096 * 4096
 PATCH_MODE_MAX_SIDE = 160  # images this small are treated as an already-cropped defect patch
 CLASSIFY_MIN_SIDE = 32     # tuned on trainval boards: matches the scale of training crops
+SELFREF_MAX_SIDE = 1024    # reference-free mode works near the training resolution (640 px boards)
+SELFREF_MAX_CANDIDATES = 200
+BINARY_LIKE_MIN = 0.85     # share of near-black/near-white pixels; DeepPCB scans score 1.0
 
 
 class JsonFormatter(logging.Formatter):
@@ -98,19 +101,41 @@ def _defect_id(cls: str, n: int) -> str:
     return f"D-{CLASS_CODES[cls]}-{n:02d}"
 
 
+def _binary_like(img: Image.Image) -> float:
+    """Share of pixels that are clearly dark or clearly bright (scans like the training data are ~1.0)."""
+    g = np.asarray(img.convert("L"))
+    return float(((g < 50) | (g > 205)).mean())
+
+
 def _run(test: Image.Image, template: Image.Image | None) -> dict:
     t0 = time.perf_counter()
-    rgb = np.asarray(test)
+    notice = None
     if template is not None:
         mode = "template"
+        rgb = np.asarray(test)
         boxes = [expand_box(b, CLASSIFY_MIN_SIDE, test.width, test.height)
                  for b in find_defects(rgb, np.asarray(template))[:MAX_DEFECTS]]
     elif max(test.size) <= PATCH_MODE_MAX_SIDE:
         mode = "patch"
+        rgb = np.asarray(test)
         boxes = [(0, 0, test.width, test.height)]
     else:
-        raise HTTPException(422, "A defect-free reference (template) image of the same board is required "
-                                 "for full-board inspection. Upload one, or upload a cropped defect patch.")
+        # No reference: find candidates on the board itself, keep those the verifier accepts.
+        mode = "selfref"
+        if max(test.size) > SELFREF_MAX_SIDE:
+            test = test.copy()
+            test.thumbnail((SELFREF_MAX_SIDE, SELFREF_MAX_SIDE), Image.LANCZOS)
+        rgb = np.asarray(test)
+        raw = find_candidates_selfref(rgb)[:SELFREF_MAX_CANDIDATES]
+        cand = [expand_box(b, CLASSIFY_MIN_SIDE, test.width, test.height) for b in raw]
+        model = state["model"]
+        scores = model.verify(test, raw, cand)
+        kept = sorted(((s, b) for s, b in zip(scores, cand) if s >= model.verifier_threshold), reverse=True)
+        boxes = suppress_overlaps([b for _, b in kept])[:MAX_DEFECTS]
+        if _binary_like(test) < BINARY_LIKE_MIN:
+            notice = ("This image looks like a photo rather than a high-contrast board scan like the ones the model "
+                      "was trained on, so these results may be unreliable. For best results use a sharp, evenly lit, "
+                      "top-down image, and add a defect-free reference image of the same board.")
     t_loc = time.perf_counter()
     preds = state["model"].classify(test, boxes)
     t_cls = time.perf_counter()
@@ -146,6 +171,7 @@ def _run(test: Image.Image, template: Image.Image | None) -> dict:
         "gradcamUrl": top["gradcamUrl"] if top else None,
         "timingMs": {"localize": round((t_loc - t0) * 1000, 1), "classify": round((t_cls - t_loc) * 1000, 1)},
         "model": {"version": VERSION, "type": state["model"].metadata["model_type"]},
+        "notice": notice,
     }
 
 

@@ -16,7 +16,14 @@ const providers: NextAuthOptions["providers"] = [
       const password = credentials?.password;
       if (!email || !password) return null;
 
-      const user = await (await usersCollection()).findOne({ email });
+      let user;
+      try {
+        user = await (await usersCollection()).findOne({ email });
+      } catch (err) {
+        // A database outage is not a wrong password: surface it as a distinct error code.
+        console.error("Sign-in lookup failed:", err);
+        throw new Error("ServiceUnavailable");
+      }
       if (!user?.passwordHash) return null;
       if (!(await bcrypt.compare(password, user.passwordHash))) return null;
 
@@ -38,6 +45,7 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 export const authOptions: NextAuthOptions = {
   providers,
   session: { strategy: "jwt" },
-  pages: { signIn: "/login" },
+  // Errors (bad password, cancelled Google sign-in, ...) come back to /login?error=<code>.
+  pages: { signIn: "/login", error: "/login" },
   secret: process.env.NEXTAUTH_SECRET,
 };
