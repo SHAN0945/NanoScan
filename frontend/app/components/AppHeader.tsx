@@ -6,8 +6,8 @@ import { signOut, useSession } from "next-auth/react";
 import Logo from "./Logo";
 
 const LINKS = [
-  { href: "/sample", label: "Inspect a board" },
-  { href: "/dashboard", label: "Sample boards" },
+  { href: "/sample", label: "Inspect a board", short: "Inspect" },
+  { href: "/dashboard", label: "Sample boards", short: "Samples" },
 ];
 
 /** Top bar for signed-in pages: navigation, current user and sign out. */
@@ -23,7 +23,8 @@ export default function AppHeader() {
         <nav className="nav" aria-label="Main">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} aria-current={pathname?.startsWith(l.href) ? "page" : undefined}>
-              {l.label}
+              <span className="nav-long">{l.label}</span>
+              <span className="nav-short">{l.short}</span>
             </Link>
           ))}
         </nav>
