@@ -192,6 +192,29 @@ button, input { font: inherit; color: inherit; }
   background: var(--lime); border: 1px solid var(--ink); font-size: 14px; font-weight: 700; color: var(--ink);
 }
 
+/* Account menu: person silhouette with a dropdown. */
+.user-menu { position: relative; }
+.avatar-btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  background: var(--grey); border: 1px solid var(--ink); color: var(--ink); cursor: pointer;
+  transition: background 0.15s;
+}
+.avatar-btn:hover, .avatar-btn[aria-expanded="true"] { background: var(--lime); }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 30; min-width: 230px;
+  display: flex; flex-direction: column; padding: 8px;
+  background: #fff; border: 1px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.menu-who { display: flex; flex-direction: column; padding: 8px 10px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
+.menu-who strong { font-weight: 500; }
+.menu-who span { font-size: 13px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu a, .menu button {
+  display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none;
+  text-align: left; text-decoration: none; font-size: 15px; color: var(--ink); cursor: pointer;
+}
+.menu a:hover, .menu button:hover { background: var(--lime); }
+.auth-placeholder { display: block; width: 160px; height: 44px; }
+
 /* ---------------------------------------------------------------- page layout */
 
 .page { max-width: 1340px; margin: 0 auto; padding: 36px 28px 72px; }

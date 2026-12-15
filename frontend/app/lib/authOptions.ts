@@ -44,7 +44,9 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 
 export const authOptions: NextAuthOptions = {
   providers,
-  session: { strategy: "jwt" },
+  // The cookie itself ends when the browser closes (see api/auth/[...nextauth]/route.ts); this caps a
+  // session at 12 hours for browsers that restore cookies on restart.
+  session: { strategy: "jwt", maxAge: 12 * 60 * 60, updateAge: 60 * 60 },
   // Errors (bad password, cancelled Google sign-in, ...) come back to /login?error=<code>.
   pages: { signIn: "/login", error: "/login" },
   secret: process.env.NEXTAUTH_SECRET,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import Logo from "@/components/Logo";
+import UserMenu from "@/components/UserMenu";
 import { DEFECT_CLASSES } from "@/lib/defects";
 
 const TECH = ["DeepPCB", "ResNet-18", "XGBoost", "Grad-CAM", "FastAPI", "Next.js"];
@@ -62,8 +63,13 @@ export default function LandingPage() {
             <a href="#process">How it works</a>
           </nav>
           <div className="topbar-right">
-            {signedIn ? (
-              <Link href="/sample" className="btn btn-secondary">Open NanoScan</Link>
+            {status === "loading" ? (
+              <span className="auth-placeholder" aria-hidden />
+            ) : signedIn ? (
+              <>
+                <Link href="/sample" className="btn btn-primary">Dashboard</Link>
+                <UserMenu />
+              </>
             ) : (
               <>
                 <Link href="/login" className="btn btn-ghost">Sign in</Link>
